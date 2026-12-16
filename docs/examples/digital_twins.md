@@ -148,7 +148,13 @@ indicators in the model, corresponding to the external functions
 and output sensors defined in the modelling script.
 Notice in particular the *Name* column. The strings here will be
 used to identify the input and outputs in the exported FMU.
-They are defined using the *tag* keyword in the modelling script
+They are defined using the *tag* keyword in the modelling script.
+
+Enable the **Include solver binaries** toggle if you want the exported FMU
+to be complete with embedded solver binaries. This will increase the size of
+the FMU considerably. An alternative is therefore to leave this toggle unchecked,
+and instead refer to an existing solver installation through the environment
+variable `FEDEM_SOLVER` when running the FMU (see below).
 
 Press the **Export** button to generate the FMU, and then exit the FEDEM GUI.
 
@@ -200,10 +206,11 @@ this quantity is needed. For this test, please use the file
 needs to contain the name(s) of the input variable(s) as column headers.
 Otherwise it will fail, even if only one input variable is present.
 
-*Note:* A FEDEM FMU only contains the simulation data model in addition to
-the FMU configuration files, but not the FEDEM solver itself. The FMU assumes
-that a working FEDEM installation exist on the host running it, and the solver
-is accessed via an environment variable:
+*Note:* Unless the **Include solver binaries** toggle was enabled when the
+FMU was exported, the FMU will only contain the simulation data model in
+addition to the FMU configuration files, but not the FEDEM solver itself.
+The FMU will then assume that a working FEDEM installation exist on the
+host running it, and the solver is accessed via an environment variable:
 
     FEDEM_SOLVER = full path to fedem_solver_core.dll or libfedem_solver_core.so
 
